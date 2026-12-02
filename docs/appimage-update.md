@@ -87,3 +87,13 @@ generic feed for them.
 when `DSHD_APPIMAGE_UPDATE_URL` is set, while leaving ordinary local unsigned
 builds without an update source. A new AppImage pair must be built before the
 A→B acceptance can be run; existing rc.1.4/rc.1.5 artifacts cannot self-update.
+
+## A→B acceptance (2026-12-02)
+
+`0.2.2-rc.1.8` checked the generic feed and downloaded `0.2.2-rc.1.9` as a full
+AppImage (differential download was disabled after a NaN-size blockmap failure).
+The downloaded file matched the rc.1.9 SHA-256, the app.asar reports
+`@deepseek-ai/dsh-desktop 0.2.2-rc.1.9`, and the existing sessions/settings were
+preserved. The old single-instance process had to be stopped and the installed
+AppImage restarted manually; `quitAndInstall` launched the new file while the
+old UI stayed alive. This manual-restart behavior is a known limitation.
