@@ -1,0 +1,10 @@
+--- a/apps/desktop/src/update-coordinator.ts
++++ b/apps/desktop/src/update-coordinator.ts
+@@ -183,6 +183,7 @@
+       if (version !== this.candidate) throw new Error('desktop update: download confirmation is stale')
+       this.setState({ phase: 'downloading', version, percent: 0 })
+       try {
++        this.updater.disableDifferentialDownload = true
+         await this.updater.downloadUpdate(this.cancellation)
+         if (generation !== this.generation || this.disposed) return this.current
+         if (!this.downloaded) throw new Error('desktop update: platform preparation did not report readiness')
