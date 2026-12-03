@@ -45,9 +45,13 @@ jobs:
         run: |
           set -euo pipefail
           python3 - <<'PY'
-          import base64, hashlib, pathlib, re, os
+          import base64, hashlib, pathlib, re, os, struct
           app = next(pathlib.Path('assets').glob('*.AppImage'))
-          digest = base64.b64encode(hashlib.sha512(app.read_bytes()).digest()).decode()
+          raw = app.read_bytes()
+          digest = base64.b64encode(hashlib.sha512(raw).digest()).decode()
+          blockmap_size = struct.unpack('>I', raw[-4:])[0]
+          if blockmap_size <= 0 or blockmap_size >= len(raw):
+              raise SystemExit('AppImage has no embedded blockmap')
           version = os.environ['TAG'].removeprefix('v')
           if not re.fullmatch(r'[0-9A-Za-z.+_-]+', version):
               raise SystemExit('invalid version from tag')
@@ -56,6 +60,7 @@ jobs:
             - url: {app.name}
               sha512: {digest}
               size: {app.stat().st_size}
+              blockMapSize: {blockmap_size}
           path: {app.name}
           sha512: {digest}
           releaseDate: '{__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}'
