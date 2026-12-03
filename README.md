@@ -244,7 +244,7 @@ or the signed APT/DNF repositories above. Do not use random third-party mirrors.
 **How do updates work?**<br>
 apt/dnf users get repository updates. The `0.2.2-rc.1.5` AppImage contains the
 signed feed configuration; version-to-version update acceptance passed from
-0.2.2-rc.1.8 to 0.2.2-rc.1.9.
+0.2.2-rc.1.8 to 0.2.2-rc.1.9 using the differential download path.
 deb/rpm/Flatpak installs are updated through their package manager or a new
 download. See [AppImage updates](docs/appimage-update.md).
 Platform code signing is still not implemented.
@@ -445,7 +445,7 @@ Build deb/rpm/Flatpak (not the `--dir` smoke package):
   long time.
 - Electron inside Docker needs `--no-sandbox`; test use only.
 - The AppImage update feed is implemented; the rc.1.8 → rc.1.9 version-to-version
-  acceptance passed with a full download and preserved settings. deb/rpm/Flatpak remain package-manager or manual updates.
+  acceptance passed with differential download and preserved settings. deb/rpm/Flatpak remain package-manager or manual updates.
   Platform code signing is not implemented; detached GPG signatures and
   `SHA256SUMS` are available.
 - The upstream Desktop has Linux code paths but no official Linux release
