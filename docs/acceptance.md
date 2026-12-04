@@ -233,7 +233,9 @@ through `docker.m.daocloud.io`:
   `libgtk-3-0`, `libnss3`, `libgbm1`, `libxss1`, `libxtst6` and `zlib1g-dev`.
   Without `zlib1g-dev` it exits early with `libz.so: cannot open shared object file`.
 
-The Flatpak bundle was tested in the arm64 container but could not be
-installed because `org.freedesktop.Platform/aarch64/25.08` was not present;
-installing that runtime requires a Flathub connection, and no working domestic
-Flathub mirror was available.
+The arm64 Flatpak bundle and `org.freedesktop.Platform/aarch64/25.08` were
+installed in the container. `flatpak list` shows `com.deepseek.harness`
+`master`. Launching it inside Docker fails before the app starts because
+bubblewrap cannot create the loopback interface (`bwrap: loopback: Failed
+RTM_NEWADDR`) and then `ldconfig` fails. This is a Docker/nested-namespace
+limitation, not a bundle-install failure.
