@@ -238,3 +238,24 @@ installed in the container. `flatpak list` shows `com.deepseek.harness`
 `master`. With `--privileged` (needed for bubblewrap to create its network
 namespace), `flatpak run` reaches the app and prints the local `dsh web` URL;
 the earlier `bwrap: loopback: Failed RTM_NEWADDR` failure is avoided.
+
+## arm64 session functional test (2026-12-05)
+
+Docker Desktop `linux/arm64`, Debian 12 arm64, AppImage rc.1.9:
+
+- Loaded the existing DSHD profile and opened the session list.
+- Created a new session (`ARM64 session test greeting`).
+- Sent `hello arm64 session test`; the model replied `Arch: aarch64`,
+  `OS: Linux`.
+- Approved the one-shot workspace-write command prompt.
+- Restarted the app and confirmed the session and message remained.
+
+Evidence: [arm64-session-new.png](../evidence/arm64-session-new.png),
+[arm64-session-response.png](../evidence/arm64-session-response.png),
+[arm64-session-restart.png](../evidence/arm64-session-restart.png).
+
+The initial arm64 load exposed an environment issue: the copied workspace path
+`/home/janeway/Documents/deepseek-harness/default-workspace` did not exist, so
+the first turn failed with `working-directory: directory does not exist`. After
+creating that directory, the session completed. This is test-environment data,
+not a product failure.
