@@ -235,7 +235,6 @@ through `docker.m.daocloud.io`:
 
 The arm64 Flatpak bundle and `org.freedesktop.Platform/aarch64/25.08` were
 installed in the container. `flatpak list` shows `com.deepseek.harness`
-`master`. Launching it inside Docker fails before the app starts because
-bubblewrap cannot create the loopback interface (`bwrap: loopback: Failed
-RTM_NEWADDR`) and then `ldconfig` fails. This is a Docker/nested-namespace
-limitation, not a bundle-install failure.
+`master`. With `--privileged` (needed for bubblewrap to create its network
+namespace), `flatpak run` reaches the app and prints the local `dsh web` URL;
+the earlier `bwrap: loopback: Failed RTM_NEWADDR` failure is avoided.
