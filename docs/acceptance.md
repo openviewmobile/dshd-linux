@@ -217,3 +217,19 @@ docker exec dshd-e2e bash -lc 'DISPLAY=:99 import -window root /work/evidence/x.
 The provider configuration file lives at `/root/.dsh/profiles/desktop/cordis.patch.yml` (or `web`);
 `apiKeyEnv` points to an environment variable or `~/.dsh/.credentials.yaml`; do not commit keys to
 the repository.
+
+## arm64 container validation (2026-12-04)
+
+Docker Desktop on macOS arm64 (`linux/arm64`) was used with images pulled
+through `docker.m.daocloud.io`:
+
+- Debian 12 arm64: `deepseek-harness-0.2.2~rc.1.9` installed from the released
+  arm64 `.deb`; `dpkg -s` reports `Architecture: arm64`.
+- Fedora 41 arm64: the released `deepseek-harness-0.2.2~rc.1.9-1.aarch64.rpm`
+  installed; `/usr/bin/deepseek-harness`, the desktop entry and the 256px icon
+  are present.
+- Debian 12 arm64 + Xvfb: the released arm64 AppImage was extracted and ran for
+  the 30-second timeout without crashing; it required `libasound2`,
+  `libgtk-3-0`, `libnss3`, `libgbm1`, `libxss1`, `libxtst6` and `zlib1g-dev`.
+
+The Flatpak bundle was not re-run in this arm64 container session.
