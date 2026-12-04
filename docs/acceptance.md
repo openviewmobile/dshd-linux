@@ -231,5 +231,9 @@ through `docker.m.daocloud.io`:
 - Debian 12 arm64 + Xvfb: the released arm64 AppImage was extracted and ran for
   the 30-second timeout without crashing; it required `libasound2`,
   `libgtk-3-0`, `libnss3`, `libgbm1`, `libxss1`, `libxtst6` and `zlib1g-dev`.
+  Without `zlib1g-dev` it exits early with `libz.so: cannot open shared object file`.
 
-The Flatpak bundle was not re-run in this arm64 container session.
+The Flatpak bundle was tested in the arm64 container but could not be
+installed because `org.freedesktop.Platform/aarch64/25.08` was not present;
+installing that runtime requires a Flathub connection, and no working domestic
+Flathub mirror was available.

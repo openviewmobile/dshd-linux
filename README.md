@@ -249,6 +249,14 @@ deb/rpm/Flatpak installs are updated through their package manager or a new
 download. See [AppImage updates](docs/appimage-update.md).
 Platform code signing is still not implemented.
 
+**Why does the AppImage fail with `libasound.so.2` or `libz.so`?**<br>
+The AppImage bundles Electron, Node and Python but uses the host GTK/NSS/ALSA stack.
+On Debian/Ubuntu arm64 install `libasound2 libgtk-3-0 libnss3 libgbm1 libxss1
+libxtst6 zlib1g-dev`; on Fedora install `alsa-lib gtk3 nss mesa-libgbm
+libXScrnSaver libXtst zlib-devel`. `libz.so` is the unversioned development
+symlink; without the dev package some AppImage builds fail before the window
+opens.
+
 **Why is apt/dnf only x86_64?**<br>
 The static GitHub Pages site is limited to about 1 GB. aarch64 users should use
 the Release `.deb`/`.rpm` assets; AppImage and Flatpak work on both.
