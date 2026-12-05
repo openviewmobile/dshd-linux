@@ -279,3 +279,15 @@ AppImage similarly requires the host `libasound2`/`zlib1g-dev` libraries.
 
 Evidence: [arm64-deb-session.png](../evidence/arm64-deb-session.png),
 [arm64-rpm-session.png](../evidence/arm64-rpm-session.png).
+
+## arm64 Flatpak session test (2026-12-05)
+
+With a privileged Docker container (bubblewrap needs CAP_NET_ADMIN), the
+`com.deepseek.harness` Flatpak installed from the rc.1.9 bundle, using
+`org.freedesktop.Platform/aarch64/25.08`, launched under Xvfb. A new
+`Simple OK Request` session was created, `Say OK` was sent, and the model
+replied `OK`. After stopping and restarting the Flatpak process, the session was
+still present.
+
+Evidence: [arm64-flatpak-session.png](../evidence/arm64-flatpak-session.png),
+[arm64-flatpak-restart.png](../evidence/arm64-flatpak-restart.png).
