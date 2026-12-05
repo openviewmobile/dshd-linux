@@ -259,3 +259,22 @@ The initial arm64 load exposed an environment issue: the copied workspace path
 the first turn failed with `working-directory: directory does not exist`. After
 creating that directory, the session completed. This is test-environment data,
 not a product failure.
+
+## arm64 package-format session checks (2026-12-05)
+
+- Debian 12 arm64 `.deb`: installed, launched under Xvfb, loaded the existing
+  profile, created `Deb arm64 session test`, and received a model response.
+- Fedora 41 arm64 `.rpm`: installed, launched under Xvfb, loaded the existing
+  profile, created `RPM ARM64 session test`, and received a model response.
+- AppImage rc.1.9 arm64: same session test passed (new, message, restart).
+- Flatpak arm64: bundle and runtime installed; `flatpak run` reached `dsh web`,
+  but a session-level Flatpak screenshot was not captured.
+
+The `.deb` initially failed to start with `libasound.so.2` missing because
+`libasound2` was not declared as a package dependency; installing it manually
+fixed startup. This dependency needs to be added to the generated Debian
+control file in a future rebuild. The AppImage similarly requires the host
+`libasound2`/`zlib1g-dev` libraries.
+
+Evidence: [arm64-deb-session.png](../evidence/arm64-deb-session.png),
+[arm64-rpm-session.png](../evidence/arm64-rpm-session.png).
