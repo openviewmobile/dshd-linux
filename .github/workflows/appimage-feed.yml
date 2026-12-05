@@ -42,6 +42,8 @@ jobs:
           test "$(find assets -maxdepth 1 -name '*.AppImage' | wc -l)" -eq 1
 
       - name: Generate latest-linux.yml
+        env:
+          ARCH: ${{ matrix.arch }}
         run: |
           set -euo pipefail
           python3 - <<'PY'
@@ -65,8 +67,9 @@ jobs:
           sha512: {digest}
           releaseDate: '{__import__('datetime').datetime.now(__import__('datetime').timezone.utc).isoformat()}'
           """
-          pathlib.Path('assets/latest-linux.yml').write_text(yml)
-          pathlib.Path('assets/stable-linux.yml').write_text(yml)
+          suffix = '' if os.environ['ARCH'] == 'x64' else '-arm64'
+          for channel in ('latest', 'stable'):
+              pathlib.Path(f'assets/{channel}-linux{suffix}.yml').write_text(yml)
           PY
 
       - name: Create or update the fixed feed release
@@ -85,5 +88,5 @@ jobs:
               --notes "Rolling electron-updater feed; assets are replaced for each release." \
               --prerelease
           fi
-          gh release upload "$FEED" assets/latest-linux.yml assets/stable-linux.yml assets/*.AppImage \
+          gh release upload "$FEED" assets/*-linux*.yml assets/*.AppImage \
             --repo "$GITHUB_REPOSITORY" --clobber
