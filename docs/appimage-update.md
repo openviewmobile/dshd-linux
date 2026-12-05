@@ -16,7 +16,9 @@ Each architecture has a fixed GitHub Release tag:
 
 The feed release contains:
 
-- `latest-linux.yml`
+- `latest-linux.yml` (x64)
+- `stable-linux.yml` (x64)
+- `latest-linux-arm64.yml` and `stable-linux-arm64.yml` (arm64)
 - the current `*-unsigned.AppImage`
 
 `latest-linux.yml` is generated from the AppImage size and SHA-512. The app
@@ -96,3 +98,17 @@ differential download path. The feed publishes the embedded block-map size
 contain an embedded block map. The downloaded file matched the rc.1.9
 SHA-256, the app.asar reports `@deepseek-ai/dsh-desktop 0.2.2-rc.1.9`, and the
 existing sessions/settings were preserved.
+
+## arm64 channel names (2026-12-05)
+
+electron-updater on Linux appends the architecture to the channel file name when
+it is not x64. The arm64 app requests:
+
+```text
+stable-linux-arm64.yml
+latest-linux-arm64.yml
+```
+
+The feed workflow now publishes these arch-specific names in addition to the
+x64 `stable-linux.yml` / `latest-linux.yml` names. `stable-linux-arm64.yml`
+returns HTTP 200 from the `appimage-arm64-latest` release after the feed run.
