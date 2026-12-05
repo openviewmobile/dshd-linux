@@ -271,10 +271,11 @@ not a product failure.
   but a session-level Flatpak screenshot was not captured.
 
 The `.deb` initially failed to start with `libasound.so.2` missing because
-`libasound2` was not declared as a package dependency; installing it manually
-fixed startup. This dependency needs to be added to the generated Debian
-control file in a future rebuild. The AppImage similarly requires the host
-`libasound2`/`zlib1g-dev` libraries.
+`libasound2` was not in electron-builder’s default Debian dependency list.
+`patches/0002-linux-deb-rpm-flatpak.patch` now declares the full runtime
+dependency set, including `libasound2`, `libgbm1` and the GTK/X11 libraries.
+A new package build is required for the released artifact to include it. The
+AppImage similarly requires the host `libasound2`/`zlib1g-dev` libraries.
 
 Evidence: [arm64-deb-session.png](../evidence/arm64-deb-session.png),
 [arm64-rpm-session.png](../evidence/arm64-rpm-session.png).
