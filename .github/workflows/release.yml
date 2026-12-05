@@ -101,6 +101,8 @@ jobs:
             '
 
       - name: Ensure Debian packages depend on libasound2
+        env:
+          SUFFIX: ${{ matrix.suffix }}
         run: |
           set -euo pipefail
           for deb in dist/linux-${SUFFIX}/*.deb; do
