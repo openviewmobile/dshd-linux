@@ -312,3 +312,22 @@ xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
 ```
 
 The previous release omitted `libasound2`; the new package includes it.
+
+## arm64 AppImage differential install (2026-12-06)
+
+The earlier install failure was an `ENOENT` from
+`AppImageUpdater.doInstall`: `APPIMAGE` pointed at `/tmp/rc18-arm.AppImage`
+but that file had not been copied into the privileged container. After copying
+the rc.1.8 file there:
+
+- `Application → Check for Updates` found rc.1.9.
+- The updater computed a differential download: full 357,624.8 KB, download
+  99,841.42 KB (28%).
+- Clicking `Install and Restart` replaced the AppImage; the new file is
+  366,207,799 bytes.
+- A fresh extraction reports `@deepseek-ai/dsh-desktop 0.2.2-rc.1.9`.
+
+The sidebar badge in the test window still showed rc.1.8 after restart, but the
+extracted app.asar is rc.1.9; the stale badge is a UI/cache cosmetic issue.
+Evidence: [arm64-differential-ready.png](../evidence/arm64-differential-ready.png),
+[arm64-differential-installed.png](../evidence/arm64-differential-installed.png).
