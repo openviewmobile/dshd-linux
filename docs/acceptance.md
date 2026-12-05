@@ -291,3 +291,24 @@ still present.
 
 Evidence: [arm64-flatpak-session.png](../evidence/arm64-flatpak-session.png),
 [arm64-flatpak-restart.png](../evidence/arm64-flatpak-restart.png).
+
+## arm64 Flatpak session test (2026-12-05)
+
+The Flatpak was run in a privileged arm64 container (bubblewrap needs network
+namespace capability). It loaded the profile, created `Simple OK Request`, sent
+`Say OK`, received `OK`, and after restarting the Flatpak process the session
+was still present.
+
+Evidence: [arm64-flatpak-session.png](../evidence/arm64-flatpak-session.png),
+[arm64-flatpak-restart.png](../evidence/arm64-flatpak-restart.png).
+
+## Debian dependency fix verification (2026-12-05)
+
+The rebuilt rc.1.9 arm64 `.deb` control file now starts its dependency list with:
+
+```text
+libasound2, libgtk-3-0, libnotify4, libnss3, libxss1, libxtst6,
+xdg-utils, libatspi2.0-0, libuuid1, libsecret-1-0
+```
+
+The previous release omitted `libasound2`; the new package includes it.
