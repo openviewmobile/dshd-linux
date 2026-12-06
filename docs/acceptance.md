@@ -331,3 +331,15 @@ The sidebar badge in the test window still showed rc.1.8 after restart, but the
 extracted app.asar is rc.1.9; the stale badge is a UI/cache cosmetic issue.
 Evidence: [arm64-differential-ready.png](../evidence/arm64-differential-ready.png),
 [arm64-differential-installed.png](../evidence/arm64-differential-installed.png).
+
+## Nix build (2026-12-06)
+
+`nix build .#default --option sandbox false` succeeded for
+`aarch64-linux` in the `nixos/nix` container. Output:
+
+```text
+/nix/store/p96q232w4z2ix2w5j7vxs5j09ziyr1bk-deepseek-harness-0.2.2-rc.1.9
+```
+
+The rc.1.9 hashes and the 512px icon path were updated in
+`packaging/nix/package.nix`.
