@@ -16,7 +16,7 @@ Office-to-PDF conversion. **Current status: `0.2.2-rc.1.5` release candidate.** 
 signed APT/DNF repositories.
 
 <p>
-<a href="https://github.com/openviewmobile/dshd-linux/releases/tag/v0.2.2-rc.1.5"><b>Download the latest release</b></a>
+<a href="https://github.com/openviewmobile/dshd-linux/releases/tag/v0.2.2-rc.1.9"><b>Download the latest release</b></a>
 &nbsp;·&nbsp;
 <a href="#apt-and-dnf-repositories-x86_64">Install with apt/dnf</a>
 &nbsp;·&nbsp;
@@ -51,12 +51,12 @@ signed APT/DNF repositories.
 ## Download
 
 All packages are built and signed by GitHub Actions and attached to the
-[GitHub Release](https://github.com/openviewmobile/dshd-linux/releases/tag/v0.2.2-rc.1.5).
+[GitHub Release](https://github.com/openviewmobile/dshd-linux/releases/tag/v0.2.2-rc.1.9).
 
 | Architecture | AppImage | deb | rpm | Flatpak |
 |---|---|---|---|---|
-| **x86_64** (Intel/AMD) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.AppImage) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-amd64-unsigned.deb) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.rpm) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.flatpak) |
-| **aarch64** (ARM64) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-arm64-unsigned.AppImage) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-arm64-unsigned.deb) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-aarch64-unsigned.rpm) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-aarch64-unsigned.flatpak) |
+| **x86_64** (Intel/AMD) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.AppImage) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.5-linux-amd64-unsigned.deb) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.rpm) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.flatpak) |
+| **aarch64** (ARM64) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.5-linux-arm64-unsigned.AppImage) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.5-linux-arm64-unsigned.deb) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.5-linux-aarch64-unsigned.rpm) | [Download](https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.5-linux-aarch64-unsigned.flatpak) |
 
 The `unsigned` in a filename means “no platform code-signing certificate”; the
 packages still have detached GPG signatures and a signed checksum file.
