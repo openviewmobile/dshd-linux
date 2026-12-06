@@ -41,16 +41,16 @@
 
 let
   pname = "deepseek-harness";
-  version = "0.2.2-rc.1.5";
+  version = "0.2.2-rc.1.9";
 
   sources = {
     x86_64-linux = {
       url = "https://github.com/openviewmobile/dshd-linux/releases/download/v${version}/${pname}-${version}-linux-x86_64-unsigned.AppImage";
-      hash = "sha256-Dm2P1ArNBPfTlUUhmlzn2GYV97i98g6Jw6JgxX78+pM=";
+      hash = "sha256-1J9QXsK8lcaqMkTuJW5a+A1Z1dtn7XutZ0ceWTIezrA=";
     };
     aarch64-linux = {
       url = "https://github.com/openviewmobile/dshd-linux/releases/download/v${version}/${pname}-${version}-linux-arm64-unsigned.AppImage";
-      hash = "sha256-BHTTvJZbF3R36s5nVVigIY9C+K4o/5kZTGOK/qjkfUQ=";
+      hash = "sha256-pmO5jbX/ZtrIUfum3ZmlAedMbIh2bw7wDJU2vqjjJUI=";
     };
   };
 
@@ -125,8 +125,8 @@ stdenv.mkDerivation {
     cp -a ${appimage}/. $out/opt/${pname}/
     chmod 0755 $out/opt/${pname}/chrome-sandbox
 
-    install -Dm644 $out/opt/${pname}/usr/share/icons/hicolor/1024x1024/apps/${pname}.png \
-      $out/share/icons/hicolor/1024x1024/apps/com.deepseek.harness.png
+    install -Dm644 $out/opt/${pname}/usr/share/icons/hicolor/512x512/apps/deepseek-harness.png \
+      $out/share/icons/hicolor/512x512/apps/com.deepseek.harness.png
 
     makeWrapper $out/opt/${pname}/${pname} $out/bin/${pname} \
       --set APPDIR "$out/opt/${pname}" \
