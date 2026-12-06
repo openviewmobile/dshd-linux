@@ -59,6 +59,7 @@ parts:
     build-packages:
       - ca-certificates
       - imagemagick
+      - zlib1g-dev
     override-build: |
       set -eux
       appimage="$(find "$CRAFT_PART_SRC" -maxdepth 1 -type f -name '*.AppImage' -print -quit)"
