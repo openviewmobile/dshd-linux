@@ -352,3 +352,18 @@ Ubuntu 24.04 arm64 installed the rc.1.9 `.deb`; the first launch failed with
 resolved it; the app then launched and loaded the existing sessions. The Debian
 dependency fix should therefore emit `libasound2t64 | libasound2` rather than
 only `libasound2`.
+
+## Snapcraft 8 arm64 pack (2026-12-06)
+
+The snapcraft 8.14.5 snap was extracted into an Ubuntu 24.04 arm64 Docker
+container with `core24`; `snap` from snapd was installed to satisfy the pack
+step. `snapcraft pack` produced:
+
+```text
+deepseek-harness_0.2.2-rc.1.9_arm64.snap  300068864 bytes
+```
+
+The test used an arm64 temporary variant of the recipe (arm64 AppImage source,
+`zlib1g-dev`, 512px icon) and omitted the GNOME extension because the GNOME
+extension snaps are not available in the Docker image. Installing the snap
+itself was not possible because snapd cannot run in this container.
