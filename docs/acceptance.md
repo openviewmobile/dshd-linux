@@ -343,3 +343,12 @@ Evidence: [arm64-differential-ready.png](../evidence/arm64-differential-ready.pn
 
 The rc.1.9 hashes and the 512px icon path were updated in
 `packaging/nix/package.nix`.
+
+## Ubuntu 24.04 arm64 deb test (2026-12-06)
+
+Ubuntu 24.04 arm64 installed the rc.1.9 `.deb`; the first launch failed with
+`undefined symbol: snd_device_name_get_hint, version ALSA_0.9` because Ubuntu
+24.04 uses `libasound2t64`, not `libasound2`. Installing `libasound2t64`
+resolved it; the app then launched and loaded the existing sessions. The Debian
+dependency fix should therefore emit `libasound2t64 | libasound2` rather than
+only `libasound2`.

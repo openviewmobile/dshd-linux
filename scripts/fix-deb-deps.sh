@@ -17,8 +17,8 @@ for line in lines:
     if line.startswith('Depends:'):
         found = True
         deps = [d.strip() for d in line[len('Depends:'):].split(',') if d.strip()]
-        if 'libasound2' not in deps:
-            deps.insert(0, 'libasound2')
+        if not any(d.startswith('libasound2') for d in deps):
+            deps.insert(0, 'libasound2t64 | libasound2')
         line = 'Depends: ' + ', '.join(deps)
     out.append(line)
 if not found:
