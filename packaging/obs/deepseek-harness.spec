@@ -14,12 +14,12 @@
 # Update Version/Release, the *_rpm globals, _service filenames and checksums
 # atomically when a new upstream release is published.
 #
-%global upstream_ver 0.2.2-rc.1.5
+%global upstream_ver 0.2.2-rc.1.9
 %global appdir /opt/deepseek-harness
 %global appimage_payload opt/DeepSeek Harness
 
 Name:           deepseek-harness
-Version:        0.2.2~rc1.5
+Version:        0.2.2~rc1.9
 Release:        0
 Summary:        Electron desktop shell for a bundled dsh runtime and external plugins
 License:        MIT
@@ -111,14 +111,14 @@ Categories=Development;
 DESKTOP
 desktop-file-validate "%{buildroot}%{_datadir}/applications/com.deepseek.harness.desktop"
 
-icon_src="usr/share/icons/hicolor/1024x1024/apps/deepseek-harness.png"
+icon_src="usr/share/icons/hicolor/512x512/apps/deepseek-harness.png"
 for icon_size in 16 22 24 32 48 64 96 128 256 512; do
   convert "$icon_src" -resize "${icon_size}x${icon_size}" "%{buildroot}/icon-${icon_size}.png"
   install -Dm644 "%{buildroot}/icon-${icon_size}.png" \
     "%{buildroot}%{_datadir}/icons/hicolor/${icon_size}x${icon_size}/apps/com.deepseek.harness.png"
 done
 install -Dm644 "$icon_src" \
-  "%{buildroot}%{_datadir}/icons/hicolor/1024x1024/apps/com.deepseek.harness.png"
+  "%{buildroot}%{_datadir}/icons/hicolor/512x512/apps/com.deepseek.harness.png"
 
 %post
 if command -v update-desktop-database >/dev/null 2>&1; then
@@ -149,6 +149,6 @@ fi
 %{_datadir}/icons/hicolor/*/apps/com.deepseek.harness.png
 
 %changelog
-* Mon Nov 16 2026 DeepSeek Harness Linux packaging <noreply@deepseek.com> - 0.2.2~rc1.5-0
+* Mon Nov 16 2026 DeepSeek Harness Linux packaging <noreply@deepseek.com> - 0.2.2~rc1.9-0
 - Rebuild with the com.deepseek.harness desktop id, sized icons and native window icon.
 - Initial OBS binary repackage of the upstream unsigned RPM.

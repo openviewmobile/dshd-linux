@@ -14,23 +14,23 @@
   <service name="download_url">
     <param name="protocol">https</param>
     <param name="host">github.com</param>
-    <param name="path">/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.rpm</param>
-    <param name="filename">deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.rpm</param>
+    <param name="path">/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.9-linux-x86_64-unsigned.rpm</param>
+    <param name="filename">deepseek-harness-0.2.2-rc.1.9-linux-x86_64-unsigned.rpm</param>
   </service>
   <service name="verify_file">
-    <param name="file">deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.rpm</param>
+    <param name="file">deepseek-harness-0.2.2-rc.1.9-linux-x86_64-unsigned.rpm</param>
     <param name="verifier">sha256</param>
-    <param name="checksum">abcefc34ee819e9085c9c7ddc9d5b31460827ed510271179a231d3da55415718</param>
+    <param name="checksum">22bda6ecc7fe635cb359b607899a90761f871ffbb1ab575c1883b5fda015cdc3</param>
   </service>
   <service name="download_url">
     <param name="protocol">https</param>
     <param name="host">github.com</param>
-    <param name="path">/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-aarch64-unsigned.rpm</param>
-    <param name="filename">deepseek-harness-0.2.2-rc.1.5-linux-aarch64-unsigned.rpm</param>
+    <param name="path">/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.9-linux-aarch64-unsigned.rpm</param>
+    <param name="filename">deepseek-harness-0.2.2-rc.1.9-linux-aarch64-unsigned.rpm</param>
   </service>
   <service name="verify_file">
-    <param name="file">deepseek-harness-0.2.2-rc.1.5-linux-aarch64-unsigned.rpm</param>
+    <param name="file">deepseek-harness-0.2.2-rc.1.9-linux-aarch64-unsigned.rpm</param>
     <param name="verifier">sha256</param>
-    <param name="checksum">c9ea6612073b1907c52784c239ef6accd18bf324ad6e01004aa48007150b7ba5</param>
+    <param name="checksum">4d124f5b600a292e576d0733d1e5bb319b3bde3184f31c20d664d6c68abb7896</param>
   </service>
 </services>

@@ -1,6 +1,6 @@
 name: deepseek-harness
 base: core24
-version: "0.2.2-rc.1.5"
+version: "0.2.2-rc.1.9"
 summary: DeepSeek Harness desktop shell with a bundled local runtime
 description: |
   DeepSeek Harness is an Electron desktop shell for a bundled dsh runtime and
@@ -53,9 +53,9 @@ apps:
 parts:
   deepseek-harness:
     plugin: dump
-    source: https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.AppImage
+    source: https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.9-linux-x86_64-unsigned.AppImage
     source-type: file
-    source-checksum: sha256/0e6d8fd40acd04f7d39545219a5ce7d86615f7b8bdf20e89c3a260c57efcfa93
+    source-checksum: sha256/d49f505ec2bc95c6aa3244ee256e5af80d59d5db67ed7bad67471e59321eceb0
     build-packages:
       - ca-certificates
       - imagemagick
@@ -105,7 +105,7 @@ parts:
       Name=DeepSeek Harness
       Comment=Electron desktop shell for a bundled dsh runtime and external plugins
       Exec=deepseek-harness %U
-      Icon=${SNAP}/usr/share/icons/hicolor/1024x1024/apps/com.deepseek.harness.png
+      Icon=${SNAP}/usr/share/icons/hicolor/512x512/apps/com.deepseek.harness.png
       Terminal=false
       Type=Application
       StartupWMClass=com.deepseek.harness
@@ -113,11 +113,11 @@ parts:
       Categories=Development;
       DESKTOP
 
-      icon_src="$CRAFT_PART_INSTALL/opt/deepseek-harness/usr/share/icons/hicolor/1024x1024/apps/deepseek-harness.png"
-      for icon_size in 16 22 24 32 48 64 96 128 256 512; do
+      icon_src="$CRAFT_PART_INSTALL/opt/deepseek-harness/usr/share/icons/hicolor/512x512/apps/deepseek-harness.png"
+      for icon_size in 16 22 24 32 48 64 96 128 256; do
         convert "$icon_src" -resize "${icon_size}x${icon_size}" "$CRAFT_PART_INSTALL/icon-${icon_size}.png"
         install -Dm644 "$CRAFT_PART_INSTALL/icon-${icon_size}.png" \
           "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/${icon_size}x${icon_size}/apps/com.deepseek.harness.png"
       done
       install -Dm644 "$icon_src" \
-        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/1024x1024/apps/com.deepseek.harness.png"
+        "$CRAFT_PART_INSTALL/usr/share/icons/hicolor/512x512/apps/com.deepseek.harness.png"
