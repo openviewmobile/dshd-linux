@@ -367,3 +367,17 @@ The test used an arm64 temporary variant of the recipe (arm64 AppImage source,
 `zlib1g-dev`, 512px icon) and omitted the GNOME extension because the GNOME
 extension snaps are not available in the Docker image. Installing the snap
 itself was not possible because snapd cannot run in this container.
+
+## Rebuilt rc.1.9 Debian dependency (2026-12-08)
+
+The rebuilt arm64 `.deb` (SHA-256
+`579fe05554e1de285ed6354db8090bd60486687b8d321756adc87177bd882734`) has:
+
+```text
+Depends: libasound2t64 | libasound2, libgtk-3-0, libnotify4, libnss3,
+         libxss1, libxtst6, xdg-utils, libatspi2.0-0, libuuid1,
+         libsecret-1-0
+```
+
+This covers both Debian 12 (`libasound2`) and Ubuntu 24.04
+(`libasound2t64`).
