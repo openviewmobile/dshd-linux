@@ -407,3 +407,14 @@ dshd-linux-bin 0.2.2_rc.1.8-1
 The build completed; the local AppImage checksum differed from the x86 release
 default, so the recipe needs an explicit arm64 checksum for a reproducible
 release build.
+
+## Release signing and SBOM verification (2026-12-09)
+
+For rc.1.9:
+
+- `SHA256SUMS.asc` verifies with key `0x1C9A912742C70369`.
+- `SBOM.spdx.json.asc` verifies with the same key.
+- `SHA256SUMS` lists the arm64 deb and the downloaded file matches
+  `579fe05554e1de285ed6354db8090bd60486687b8d321756adc87177bd882734`.
+
+The signing key fingerprint and the public key are in the release assets.
