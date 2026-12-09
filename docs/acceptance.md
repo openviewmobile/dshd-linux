@@ -418,3 +418,11 @@ For rc.1.9:
   `579fe05554e1de285ed6354db8090bd60486687b8d321756adc87177bd882734`.
 
 The signing key fingerprint and the public key are in the release assets.
+
+## Release cleanup and vulnerability audit (2026-12-09)
+
+- Deleted obsolete prereleases and tags `v0.2.2-rc.1.2` through
+  `v0.2.2-rc.1.7`; retained rc.1.8/rc.1.9 and the two AppImage feed releases.
+- Merged Dependabot PRs #11, #12 and #13.
+- The open Dependabot alert for `ws` (promo/package-lock.json, high) moved to
+  `fixed`; all seven alerts are now fixed.
