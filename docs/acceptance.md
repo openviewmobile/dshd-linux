@@ -381,3 +381,16 @@ Depends: libasound2t64 | libasound2, libgtk-3-0, libnotify4, libnss3,
 
 This covers both Debian 12 (`libasound2`) and Ubuntu 24.04
 (`libasound2t64`).
+
+## Rocky 9 and openSUSE arm64 (2026-12-09)
+
+- Rocky Linux 9 arm64: installed the rc.1.9 aarch64 RPM from the release after
+  switching the DNF repositories to the Aliyun mirror. The app launched under
+  Xvfb and loaded the existing sessions.
+- openSUSE Tumbleweed arm64: installed the unsigned RPM with
+  `--no-gpg-checks`; the first launch required `alsa-lib`, after which the app
+  started under Xvfb. The screenshot shows the shell before profile content
+  settled; this is not a session-level acceptance.
+
+Evidence: [arm64-rocky-session.png](../evidence/arm64-rocky-session.png),
+[arm64-opensuse-start.png](../evidence/arm64-opensuse-start.png).
