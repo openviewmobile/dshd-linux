@@ -394,3 +394,16 @@ This covers both Debian 12 (`libasound2`) and Ubuntu 24.04
 
 Evidence: [arm64-rocky-session.png](../evidence/arm64-rocky-session.png),
 [arm64-opensuse-start.png](../evidence/arm64-opensuse-start.png).
+
+## Arch Linux ARM local package (2026-12-09)
+
+Built `packaging/arch/PKGBUILD-ci` inside `menci/archlinuxarm` with the
+Aliyun Arch Linux ARM mirror and a local arm64 AppImage:
+
+```text
+dshd-linux-bin 0.2.2_rc.1.8-1
+```
+
+The build completed; the local AppImage checksum differed from the x86 release
+default, so the recipe needs an explicit arm64 checksum for a reproducible
+release build.
