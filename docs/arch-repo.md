@@ -11,7 +11,7 @@ On Arch Linux, as a non-root user:
 git clone https://github.com/openviewmobile/dshd-linux.git
 cd dshd-linux
 curl -L -o /tmp/deepseek-harness.AppImage \
-  https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.5/deepseek-harness-0.2.2-rc.1.5-linux-x86_64-unsigned.AppImage
+  https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.9-linux-x86_64-unsigned.AppImage
 scripts/build-arch-repo.sh /tmp/deepseek-harness.AppImage
 ```
 
