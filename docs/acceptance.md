@@ -445,3 +445,28 @@ dsh web: http://127.0.0.1:33449/?token=...
 
 The test profile archive was not available at launch time, so this run proves
 the package install and application startup, not a session-level acceptance.
+
+## Gentoo session root cause (2026-12-10)
+
+Clicking Send in the Gentoo package showed a UI error, not a hit-testing failure:
+
+```text
+clientTimeZone must be UTC or a valid IANA Area/Location name
+(session/invalid-time-zone)
+```
+
+The stage3 container had:
+
+```text
+/etc/timezone = UTC
+/etc/localtime -> ../usr/share/zoneinfo/Factory
+TZ unset
+```
+
+After setting `/etc/timezone` to `Asia/Shanghai`, linking
+`/etc/localtime` to `/usr/share/zoneinfo/Asia/Shanghai`, and launching with
+`TZ=Asia/Shanghai`, the session message sent and the model started analysing.
+Evidence: [arm64-gentoo-session.png](../evidence/arm64-gentoo-session.png).
+
+Package note: Gentoo/desktop installs should have a valid system timezone;
+stage3 containers default to `Factory`.
