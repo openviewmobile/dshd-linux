@@ -493,3 +493,19 @@ xdotool + xwd/ImageMagick:
 
 Evidence: [arm64-gentoo-novnc-removed.png](../evidence/arm64-gentoo-novnc-removed.png),
 [arm64-gentoo-novnc-restart.png](../evidence/arm64-gentoo-novnc-restart.png).
+
+## openSUSE text/session fix (2026-12-11)
+
+The blank text came from the reused Fedora Chromium user-data directory on
+openSUSE. Launching with a clean HOME containing only `.dsh` (sessions) plus a
+private fontconfig cache restored all text and session rendering:
+
+```text
+HOME=/tmp/newhome2
+FONTCONFIG_FILE=/tmp/fonts-fix.conf
+XDG_CACHE_HOME=/tmp/newhome2/.cache
+```
+
+A new session received `openSUSE session test` and the model started analysing.
+Evidence: [arm64-opensuse-session.png](../evidence/arm64-opensuse-session.png),
+[arm64-opensuse-message.png](../evidence/arm64-opensuse-message.png).
