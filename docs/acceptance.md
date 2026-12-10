@@ -426,3 +426,22 @@ The signing key fingerprint and the public key are in the release assets.
 - Merged Dependabot PRs #11, #12 and #13.
 - The open Dependabot alert for `ws` (promo/package-lock.json, high) moved to
   `fixed`; all seven alerts are now fixed.
+
+## Gentoo rc.1.9 emerge (2026-12-10)
+
+Using the USTC Gentoo mirror and a Gentoo stage3 arm64 container:
+
+```text
+app-misc/deepseek-harness-bin-0.2.2_rc1_p9
+```
+
+`emerge -v --autounmask-write --autounmask-continue` completed with exit 0.
+The installed wrapper is `/usr/bin/deepseek-harness`, backed by
+`/opt/deepseek-harness/deepseek-harness`. It launched under Xvfb and printed:
+
+```text
+dsh web: http://127.0.0.1:33449/?token=...
+```
+
+The test profile archive was not available at launch time, so this run proves
+the package install and application startup, not a session-level acceptance.
