@@ -470,3 +470,12 @@ Evidence: [arm64-gentoo-session.png](../evidence/arm64-gentoo-session.png).
 
 Package note: Gentoo/desktop installs should have a valid system timezone;
 stage3 containers default to `Factory`.
+
+## Gentoo native retest (2026-12-10)
+
+No VNC and no CDP: Xvfb plus `xdotool` only. After setting the system timezone,
+a new Gentoo session received `Gentoo native test`, the model replied, the title
+updated to "Gentoo CDP and native tests", and a restart restored the session and
+reply.
+
+Evidence: [arm64-gentoo-native-session.png](../evidence/arm64-gentoo-native-session.png).
