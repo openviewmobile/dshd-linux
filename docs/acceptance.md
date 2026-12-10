@@ -479,3 +479,17 @@ updated to "Gentoo CDP and native tests", and a restart restored the session and
 reply.
 
 Evidence: [arm64-gentoo-native-session.png](../evidence/arm64-gentoo-native-session.png).
+
+## Gentoo after removing VNC/CDP (2026-12-10)
+
+Removed `x11-misc/x11vnc`, `dev-python/websockify`, `net-libs/libvncserver`
+and ran `emerge --depclean` (20 packages removed). Retested with only Xvfb +
+xdotool + xwd/ImageMagick:
+
+- New session received `Gentoo noVNC noCDP test`.
+- Application showed the model analysing.
+- After restarting the application, the session and its pending turn were
+  restored.
+
+Evidence: [arm64-gentoo-novnc-removed.png](../evidence/arm64-gentoo-novnc-removed.png),
+[arm64-gentoo-novnc-restart.png](../evidence/arm64-gentoo-novnc-restart.png).
