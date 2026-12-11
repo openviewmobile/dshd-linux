@@ -531,3 +531,13 @@ The arm64 tests above ran on an Apple Silicon arm64 host using Docker Desktop's
 `linux/arm64` VM. This is native ARM execution, not x86 emulation. Docker Linux/arm64 is
 the accepted arm64 acceptance environment for this project; no separate
 non-Docker ARM installation is required.
+
+## Local Flatpak manifest build (2026-12-11)
+
+`packaging/flathub/com.deepseek.harness.local.yml` was built with
+`flatpak-builder` on arm64 using SDK/BaseApp 25.08. The build produced a
+repository and the app started (`dsh web`), but the metadata-enabled build
+stopped at `appstream-compose` because the available Debian `appstream-compose`
+CLI does not accept the `--basename` option used by flatpak-builder 1.2.3.
+The manifest itself is a self-hosted AppImage repackage, not a Flathub
+source-build submission.
