@@ -509,3 +509,10 @@ XDG_CACHE_HOME=/tmp/newhome2/.cache
 A new session received `openSUSE session test` and the model started analysing.
 Evidence: [arm64-opensuse-session.png](../evidence/arm64-opensuse-session.png),
 [arm64-opensuse-message.png](../evidence/arm64-opensuse-message.png).
+
+## Arch Linux ARM session test (2026-12-11)
+
+Built and installed `dshd-linux-bin 0.2.2_rc.1.8-1` on Arch Linux ARM with the
+USTC/TUNA mirrors, then launched it with a clean HOME containing only `.dsh`.
+A new session received `Arch ARM64 session test` and the model began the probe.
+Evidence: [arm64-arch-session.png](../evidence/arm64-arch-session.png).
