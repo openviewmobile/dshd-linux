@@ -29,3 +29,9 @@ appstreamcli validate com.deepseek.harness.metainfo.xml
 # once the manifest is real:
 flatpak run --command=flatpak-builder-lint org.flatpak.Builder manifest.yml
 ```
+
+## Buildable local manifest
+
+`com.deepseek.harness.local.yml` is a self-hosted manifest that repackages the
+published AppImage. It is buildable with `flatpak-builder` but is **not**
+Flathub-eligible; `com.deepseek.harness.yml` remains the source-build draft.

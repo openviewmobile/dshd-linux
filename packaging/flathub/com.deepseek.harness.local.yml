@@ -1,0 +1,64 @@
+# Self-hosted, buildable Flatpak manifest.
+#
+# This manifest repackages the published AppImage so the project can build and
+# test a local Flatpak from source-controlled files. It is NOT a Flathub
+# submission: Flathub requires a source build with vendored pnpm/npm/Python
+# dependencies. The Flathub draft remains com.deepseek.harness.yml.
+app-id: com.deepseek.harness
+runtime: org.freedesktop.Platform
+runtime-version: "25.08"
+sdk: org.freedesktop.Sdk
+base: org.electronjs.Electron2.BaseApp
+base-version: "25.08"
+command: dsh-launch
+
+finish-args:
+  - --share=ipc
+  - --share=network
+  - --socket=wayland
+  - --socket=fallback-x11
+  - --device=dri
+  - --socket=pulseaudio
+  - --filesystem=home
+
+modules:
+  - name: dshd
+    buildsystem: simple
+    build-commands:
+      - install -Dm755 dsh-launch /app/bin/dsh-launch
+      - install -dm755 /app/opt/dshd
+      - appimage="$(find . -maxdepth 1 -type f -name '*.AppImage' -print -quit)" && test -n "$appimage" && chmod +x "$appimage" && "$appimage" --appimage-extract >/dev/null
+      - cp -a squashfs-root/. /app/opt/dshd/
+      - ln -sf /app/opt/dshd/deepseek-harness /app/bin/deepseek-harness
+      - install -Dm644 com.deepseek.harness.metainfo.xml /app/share/metainfo/com.deepseek.harness.metainfo.xml
+      - install -Dm644 com.deepseek.harness.png /app/share/icons/hicolor/512x512/apps/com.deepseek.harness.png
+      - |
+        cat > /app/share/applications/com.deepseek.harness.desktop <<'DESKTOP'
+        [Desktop Entry]
+        Name=DeepSeek Harness
+        Comment=Electron desktop shell for a bundled dsh runtime and external plugins
+        Exec=dsh-launch %U
+        Icon=com.deepseek.harness
+        Terminal=false
+        Type=Application
+        StartupWMClass=com.deepseek.harness
+        MimeType=x-scheme-handler/dsh;
+        Categories=Development;
+        DESKTOP
+    sources:
+      - type: file
+        only-arches: [x86_64]
+        url: https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.9-linux-x86_64-unsigned.AppImage
+        sha256: d49f505ec2bc95c6aa3244ee256e5af80d59d5db67ed7bad67471e59321eceb0
+        dest-filename: deepseek-harness-x86_64.AppImage
+      - type: file
+        only-arches: [aarch64]
+        url: https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.9-linux-arm64-unsigned.AppImage
+        sha256: a663b98db5ff66dac851fba6dd99a501e74c6c88766f0ef00c9536bea8e32542
+        dest-filename: deepseek-harness-arm64.AppImage
+      - type: file
+        path: dsh-launch
+      - type: file
+        path: com.deepseek.harness.metainfo.xml
+      - type: file
+        path: com.deepseek.harness.png
