@@ -516,3 +516,11 @@ Built and installed `dshd-linux-bin 0.2.2_rc.1.8-1` on Arch Linux ARM with the
 USTC/TUNA mirrors, then launched it with a clean HOME containing only `.dsh`.
 A new session received `Arch ARM64 session test` and the model began the probe.
 Evidence: [arm64-arch-session.png](../evidence/arm64-arch-session.png).
+
+## Fedora 44 arm64 session test (2026-12-11)
+
+Installed the rc.1.9 aarch64 RPM on Fedora 44 and launched with a clean HOME
+containing only `.dsh`. A new session received `Fedora 44 session test` and the
+model began analysing.
+
+Evidence: [arm64-fedora44-session.png](../evidence/arm64-fedora44-session.png).
