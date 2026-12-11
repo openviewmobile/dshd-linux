@@ -524,3 +524,10 @@ containing only `.dsh`. A new session received `Fedora 44 session test` and the
 model began analysing.
 
 Evidence: [arm64-fedora44-session.png](../evidence/arm64-fedora44-session.png).
+
+## arm64 host clarification (2026-12-11)
+
+The arm64 tests above ran on an Apple Silicon arm64 host using Docker Desktop's
+`linux/arm64` VM. This is native ARM execution, not x86 emulation. The remaining
+gap is not "ARM hardware" but a non-Docker Linux arm64 installation (for example
+a Raspberry Pi, ARM server or physical Linux desktop).
