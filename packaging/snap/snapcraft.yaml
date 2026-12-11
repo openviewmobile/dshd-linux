@@ -26,6 +26,9 @@ platforms:
   amd64:
     build-on: [amd64]
     build-for: [amd64]
+  arm64:
+    build-on: [arm64]
+    build-for: [arm64]
 
 plugs:
   # dsh keeps plugins/configuration in ~/.dsh.  A strict snap cannot see hidden
@@ -53,13 +56,28 @@ apps:
 parts:
   deepseek-harness:
     plugin: dump
-    source: https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/deepseek-harness-0.2.2-rc.1.9-linux-x86_64-unsigned.AppImage
-    source-type: file
-    source-checksum: sha256/d49f505ec2bc95c6aa3244ee256e5af80d59d5db67ed7bad67471e59321eceb0
+    source: .
     build-packages:
       - ca-certificates
+      - curl
       - imagemagick
       - zlib1g-dev
+    override-pull: |
+      set -eux
+      case "${CRAFT_ARCH_BUILD_FOR:-$(dpkg --print-architecture)}" in
+        amd64)
+          archive=deepseek-harness-0.2.2-rc.1.9-linux-x86_64-unsigned.AppImage
+          sha=d49f505ec2bc95c6aa3244ee256e5af80d59d5db67ed7bad67471e59321eceb0
+          ;;
+        arm64)
+          archive=deepseek-harness-0.2.2-rc.1.9-linux-arm64-unsigned.AppImage
+          sha=a663b98db5ff66dac851fba6dd99a501e74c6c88766f0ef00c9536bea8e32542
+          ;;
+        *) echo "unsupported architecture: ${CRAFT_ARCH_BUILD_FOR}" >&2; exit 1 ;;
+      esac
+      curl -fL --retry 3 -o "$CRAFT_PART_SRC/$archive" \
+        "https://github.com/openviewmobile/dshd-linux/releases/download/v0.2.2-rc.1.9/$archive"
+      echo "$sha  $CRAFT_PART_SRC/$archive" | sha256sum -c -
     override-build: |
       set -eux
       appimage="$(find "$CRAFT_PART_SRC" -maxdepth 1 -type f -name '*.AppImage' -print -quit)"
