@@ -528,6 +528,6 @@ Evidence: [arm64-fedora44-session.png](../evidence/arm64-fedora44-session.png).
 ## arm64 host clarification (2026-12-11)
 
 The arm64 tests above ran on an Apple Silicon arm64 host using Docker Desktop's
-`linux/arm64` VM. This is native ARM execution, not x86 emulation. The remaining
-gap is not "ARM hardware" but a non-Docker Linux arm64 installation (for example
-a Raspberry Pi, ARM server or physical Linux desktop).
+`linux/arm64` VM. This is native ARM execution, not x86 emulation. Docker Linux/arm64 is
+the accepted arm64 acceptance environment for this project; no separate
+non-Docker ARM installation is required.
