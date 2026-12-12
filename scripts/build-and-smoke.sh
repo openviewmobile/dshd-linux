@@ -1,6 +1,7 @@
 #!/usr/bin/env bash
 set -euo pipefail
 
+SCRIPT_DIR="$(cd "$(dirname "$0")" && pwd)"
 SRC="${SRC:-/src}"
 REPO_URL="${REPO_URL:-https://github.com/deepseek-ai/deepseek-harness.git}"
 PATCH="${PATCH:-/work/patches/0001-linux-desktop-target.patch}"
@@ -41,6 +42,8 @@ if [ ! -x "$APP" ]; then
   find "$SRC/apps/desktop/.desktop-build" -maxdepth 5 -type f | head -50 >&2 || true
   exit 1
 fi
+
+"$SCRIPT_DIR/smoke-cli.sh" "$(dirname "$APP")"
 
 export DISPLAY=:99
 Xvfb :99 -screen 0 1440x900x24 >/tmp/xvfb.log 2>&1 &

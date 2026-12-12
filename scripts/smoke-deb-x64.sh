@@ -10,11 +10,13 @@ mkdir -p "$OUT"
 
 docker run --rm --platform linux/amd64 \
   -v "$ART:/art:ro" -v "$OUT:/out" \
+  -v "$ROOT/scripts/smoke-cli.sh:/smoke-cli.sh:ro" \
   "$IMAGE" bash -lc '
     set -e
     apt-get update -qq
     apt-get install -y -qq libnotify4 xdg-utils libsecret-1-0 xauth imagemagick >/tmp/apt.log 2>&1
     dpkg -i /art/*.deb >/tmp/dpkg.log 2>&1
+    bash /smoke-cli.sh "$(dirname "$(readlink -f /usr/bin/deepseek-harness)")"
     Xvfb :99 -screen 0 1440x900x24 >/tmp/xvfb.log 2>&1 &
     sleep 2
     DISPLAY=:99 /usr/bin/deepseek-harness --no-sandbox --disable-gpu >/tmp/app.log 2>&1 &

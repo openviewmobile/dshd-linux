@@ -1,3 +1,16 @@
+diff --git a/apps/desktop/cli/dsh b/apps/desktop/cli/dsh
+--- a/apps/desktop/cli/dsh
++++ b/apps/desktop/cli/dsh
+@@ -11,4 +11,8 @@
+   esac
+ done
+ resources=$(CDPATH= cd -- "$(dirname -- "$launcher")/../../.." && pwd -P)
+-ELECTRON_RUN_AS_NODE=1 exec "$resources/../MacOS/DeepSeek Harness" --expose-internals "$resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js" "$@"
++case "$(uname -s)" in
++  Linux) executable="$resources/../deepseek-harness" ;;
++  *) executable="$resources/../MacOS/DeepSeek Harness" ;;
++esac
++ELECTRON_RUN_AS_NODE=1 exec "$executable" --expose-internals "$resources/app.asar/dsh/node_modules/@deepseek-ai/dsh-desktop-host/lib/cli.js" "$@"
 diff --git a/apps/desktop/package.json b/apps/desktop/package.json
 index cd44225..453bf90 100644
 --- a/apps/desktop/package.json
