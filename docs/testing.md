@@ -20,6 +20,32 @@ checks that the process is alive, and takes a screenshot.
 > `/src` must use a Docker named volume; a macOS bind mount triggers `EACCES: permission denied, chmod`
 > when electron-builder copies the Windows `node.cmd`.
 
+## Bundled CLI
+
+Both the unpacked build and the x64 deb smoke tests run
+[`smoke-cli.sh`](../scripts/smoke-cli.sh) before starting Xvfb. To check a
+deb without installing it, extract it into an empty directory and pass the
+directory containing the Electron executable to the test.
+
+```bash
+root=$(mktemp -d)
+dpkg-deb -x dist/linux-x64/*.deb "$root"
+app="$root/opt/DeepSeek Harness"
+scripts/smoke-cli.sh "$app"
+"$app/resources/runtime/cli/bin/dsh" --help
+```
+
+The test runs the bundled launcher directly so another `dsh` on `PATH`
+cannot mask a packaging error. Expect the CLI version, which may differ
+from the packaging revision. No display, account or API key is required.
+
+If the launcher exits 127 with `MacOS/DeepSeek Harness: not found`, check
+that the build includes the Linux launcher hunk in
+[`0001-linux-desktop-target.patch`](../patches/0001-linux-desktop-target.patch).
+It backports the [upstream launcher](https://github.com/deepseek-ai/deepseek-harness/blob/dsh-v0.3.0-alpha.1/apps/desktop/cli/dsh)
+to resolve `deepseek-harness` relative to the application directory on Linux.
+See the [Ubuntu reproduction](../evidence/linux-cli.txt).
+
 ## Format verification
 
 ```bash
@@ -27,7 +53,7 @@ checks that the process is alive, and takes a screenshot.
 gpg --import keys/deepseek-harness-release-signing.asc
 scripts/verify-artifacts.sh
 
-# deb GUI smoke test (x64)
+# deb CLI and GUI smoke test (x64)
 scripts/smoke-deb-x64.sh
 
 # Flatpak 25.08 GUI smoke test (x64; inside Docker a test-only bwrap wrapper is needed to bypass seccomp)

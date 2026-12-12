@@ -1,0 +1,43 @@
+Bundled dsh launcher on Ubuntu 22.04.5 LTS x86_64
+================================================
+
+Source revision: fcc0ad462172522aaf5c93a7b2e01f6b9f0b0159 (release.yml)
+Runtime: deepseek-harness-0.2.2-rc.1.9-linux-amd64-unsigned.deb
+SHA-256: 4886d6a9d39598fd350a34e245d2a3e3033ecd46f7107938ef312587331a890a
+
+The published deb was extracted into a temporary directory. Only the
+launcher was regenerated, using prepareDesktopCli from the patched source
+with Node 22.23.2. This did not rebuild or install a new deb.
+
+Reproduction from the packaging repository root
+------------------------------------------------
+Set SRC to a clean copy of the pinned source and DEB to the verified deb.
+
+root=$(mktemp -d)
+dpkg-deb -x "$DEB" "$root"
+app="$root/opt/DeepSeek Harness"
+scripts/smoke-cli.sh "$app"
+
+Before: exit 127, .../resources/../MacOS/DeepSeek Harness: not found
+
+for patch in "$PWD"/patches/*.patch; do
+  git -C "$SRC" apply --check "$patch" && git -C "$SRC" apply "$patch" || exit 1
+done
+(
+  cd "$SRC" || exit 1
+  node --experimental-strip-types --input-type=module -e '
+    import {prepareDesktopCli} from "./apps/desktop/scripts/prepare-cli.ts"
+    prepareDesktopCli(process.argv[1], "linux")
+  ' "$app/resources/runtime/cli"
+)
+unset DISPLAY WAYLAND_DISPLAY
+scripts/smoke-cli.sh "$app"
+ln -s "opt/DeepSeek Harness/resources/runtime/cli/bin/dsh" "$root/dsh"
+"$root/dsh" --version
+"$root/dsh" --help
+
+After: all nine patches applied to the affected upstream files.
+The smoke test printed "Bundled dsh version: 0.2.2-rc.1" and exited 0.
+The relative symlink printed 0.2.2-rc.1 and the CLI usage respectively.
+The launcher matches upstream dsh-v0.3.0-alpha.1 (Git blob
+105372ddff35b891634be32c782a3f5de73dd5b6).
