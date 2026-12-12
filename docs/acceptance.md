@@ -541,3 +541,12 @@ stopped at `appstream-compose` because the available Debian `appstream-compose`
 CLI does not accept the `--basename` option used by flatpak-builder 1.2.3.
 The manifest itself is a self-hosted AppImage repackage, not a Flathub
 source-build submission.
+
+## Flatpak manifest with metainfo (2026-12-12)
+
+Adding `appstream-compose: false` to
+`packaging/flathub/com.deepseek.harness.local.yml` lets flatpak-builder 1.2.3
+finish with the metainfo installed, without invoking the incompatible
+`appstream-compose --basename` tool. The resulting repo installed and launched
+(`dsh web`). This is the local AppImage-repackage manifest, not the Flathub
+source-build submission.

@@ -11,6 +11,7 @@ sdk: org.freedesktop.Sdk
 base: org.electronjs.Electron2.BaseApp
 base-version: "25.08"
 command: dsh-launch
+appstream-compose: false
 
 finish-args:
   - --share=ipc
